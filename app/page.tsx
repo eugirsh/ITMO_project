@@ -23,7 +23,7 @@ export default function Home() {
       </div>
       <section className="horizon-balance" aria-labelledby="horizon-title">
         <h1 id="horizon-title">Горизонт</h1>
-        <p className="horizon-balance-label">Доступно для решений</p>
+        <p className="horizon-balance-label">Доступно для покупок</p>
         <p className="horizon-balance-total">
           <strong>280&nbsp;000 ₽</strong>
           <span> /400&nbsp;000 ₽</span>

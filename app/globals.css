@@ -1,6 +1,21 @@
 @import "tailwindcss";
+
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/manrope.ttf") format("truetype");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nata Sans";
+  src: url("/fonts/natasans.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 @theme {
- --color-primary: #a5422b;
+ --color-primary: #29524A;
  --color-primary-hover: #86351f;
  --color-on-primary: #ffffff;
  --color-surface: #ffffff;
@@ -25,3 +40,562 @@ button, input, select, textarea { font: inherit; }
 input, select, textarea { width:100%; border:1px solid var(--color-line); border-radius:var(--radius-control); padding:0.7rem; background:var(--color-surface); }
 a, button { touch-action: manipulation; }
 label { display:block; }
+
+.horizon-home {
+  --horizon-screen: #f6f9fd;
+  --horizon-on-accent: #fff;
+  width: min(100%, 393px);
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding: 35px 13px 24px;
+  background: var(--horizon-screen);
+  font-family: "Manrope", Arial, sans-serif;
+}
+
+.horizon-balance {
+  width: min(100%, 354px);
+  padding: 16px clamp(16px, 8vw, 32px) 38px;
+  border-radius: 48px;
+  background: #213f9c url("/horizon/balance.svg") top center / 100% auto no-repeat;
+  color: var(--horizon-on-accent);
+}
+
+.horizon-balance h1 {
+  margin-bottom: 32px;
+  text-align: center;
+  text-decoration: underline;
+}
+
+.horizon-balance-label {
+  font-size: 16px;
+  letter-spacing: -0.32px;
+}
+
+.horizon-balance-total {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px;
+  line-height: 1.1;
+}
+
+.horizon-balance-total strong {
+  font-size: clamp(27px, 10vw, 40px);
+  letter-spacing: -0.8px;
+}
+
+.horizon-balance-total span {
+  font-size: 16px;
+  color: #d4e2f6;
+}
+
+.horizon-distribution {
+  display: grid;
+  grid-template-columns: 127fr 78fr 74fr;
+  gap: 3px;
+  margin-top: 14px;
+  font-size: 10px;
+}
+
+.horizon-distribution li {
+  --segment: #f6f7fa;
+  line-height: 1.15;
+}
+
+.horizon-distribution li:nth-child(2) { --segment: rgb(212 226 246 / 78%); }
+.horizon-distribution li:nth-child(3) { --segment: rgb(140 186 255 / 69%); }
+
+.horizon-distribution li::before {
+  content: "";
+  display: block;
+  height: 9px;
+  margin-bottom: 4px;
+  border-radius: 6px;
+  background: var(--segment);
+}
+
+.horizon-distribution small {
+  display: block;
+  font-size: 8px;
+}
+
+.horizon-events {
+  margin-top: 52px;
+}
+
+.horizon-events h2 {
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.horizon-events ol {
+  --event-line: rgb(255 255 255 / 40%);
+  display: grid;
+  grid-template-columns: 1fr 1.35fr 0.72fr;
+  font-size: 12px;
+}
+
+.horizon-events li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 22px auto auto;
+}
+
+.horizon-events li > *,
+.horizon-events li::before {
+  grid-column: 1;
+}
+
+.horizon-events li > span { grid-row: 1; }
+.horizon-events li > strong { grid-row: 3; }
+.horizon-events li > small { grid-row: 4; }
+
+.horizon-events li::before {
+  content: "";
+  grid-row: 2;
+  align-self: center;
+  height: 1px;
+  background: var(--event-line);
+}
+
+.horizon-events li::after {
+  content: "";
+  grid-row: 2;
+  grid-column: 1;
+  align-self: center;
+  width: 17px;
+  height: 10px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: var(--event-line);
+}
+
+.horizon-events li:first-child::after {
+  border-color: #00ef86;
+  background: #00ef86;
+}
+
+.horizon-events strong {
+  font-weight: 400;
+}
+
+.horizon-events small {
+  font-size: 10px;
+  opacity: 0.8;
+}
+
+.horizon-home :is(h1, h2),
+.horizon-balance-total,
+.horizon-distribution li,
+.horizon-events li > small,
+.horizon-events time {
+  font-family: "Nata Sans", Arial, sans-serif;
+}
+
+.horizon-distribution small {
+  font-family: "Manrope", Arial, sans-serif;
+}
+.horizon-home {
+  position: relative;
+  padding-bottom: 19px;
+}
+
+.horizon-status {
+  position: absolute;
+  inset: 10px 20px auto;
+  display: flex;
+  justify-content: space-between;
+  color: #171f2b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.horizon-balance {
+  position: relative;
+  min-height: 385px;
+  margin-inline: auto;
+  background-size: 100% 100%;
+}
+
+.horizon-balance h1 {
+  margin-bottom: 34px;
+  padding-bottom: 3px;
+  text-decoration: none;
+  background: url("/horizon/wordmark.svg") bottom center / 99px auto no-repeat;
+}
+
+.horizon-events {
+  position: relative;
+}
+
+.horizon-events h2::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  right: -18px;
+  width: 25px;
+  height: 25px;
+  background: url("/horizon/gesture.svg") center / contain no-repeat;
+}
+
+.horizon-events li::before {
+  background: url("/horizon/timeline.svg") left center / 100% 1px no-repeat, var(--event-line);
+}
+
+.horizon-accounts {
+  margin-top: 32px;
+  --account-ink: #171f2b;
+  --account-muted: #667085;
+  --account-line: #d5e0f0;
+}
+
+.horizon-accounts header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-inline: 9px;
+  margin-bottom: 4px;
+  color: var(--account-muted);
+}
+
+.horizon-accounts header span {
+  font-family: "Nata Sans", Arial, sans-serif;
+  font-size: 14px;
+}
+
+.horizon-accounts ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.horizon-accounts li {
+  position: relative;
+  min-height: 90px;
+  padding: 9px 12px 7px;
+  border: 1px solid var(--account-line);
+  border-radius: 16px;
+  background: white;
+  color: var(--account-ink);
+}
+
+.horizon-accounts h3 {
+  font: 400 12px "Nata Sans", Arial, sans-serif;
+  color: var(--account-muted);
+}
+
+.horizon-account-index {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  min-width: 23px;
+  border: 1px solid currentColor;
+  border-radius: 12px;
+  text-align: center;
+  color: #006b43;
+  font: 11px / 13px "Nata Sans", Arial, sans-serif;
+}
+
+.horizon-accounts li:nth-child(2) .horizon-account-index { color: #9e5400; }
+.horizon-accounts li:nth-child(3) .horizon-account-index { color: #b53b0c; }
+.horizon-accounts li:nth-child(4) .horizon-account-index { color: #ae234b; }
+
+.horizon-account-amount {
+  margin-top: 16px;
+  font: 18px / 1.15 "Nata Sans", Arial, sans-serif;
+}
+
+.horizon-account-amount small {
+  font-size: 12px;
+  color: var(--account-muted);
+}
+
+.horizon-account-detail {
+  margin-top: 4px;
+  font-size: 10px;
+  color: var(--account-muted);
+}
+
+.horizon-account-lock {
+  position: absolute;
+  right: 8px;
+  bottom: 6px;
+}
+
+.horizon-actions {
+  display: grid;
+  grid-template-columns: 168fr 177fr;
+  gap: 9px;
+  margin: 36px 6px 0;
+}
+
+.horizon-actions :is(button, a) {
+  min-height: 53px;
+  padding-inline: 6px;
+  border-radius: 8px;
+  background: #e1ebfa;
+  color: #171f2b;
+  font-size: 14px;
+}
+
+.horizon-actions a:last-child {
+  border-radius: 42px;
+  background: #366bff;
+  color: white;
+}
+
+.horizon-actions button:disabled {
+  opacity: 1;
+}
+
+.horizon-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 4px;
+  min-height: 58px;
+  margin: 17px 7px 0;
+  border-radius: 42px;
+  background: white;
+  box-shadow: 0 2px 20px rgb(0 0 0 / 10%);
+}
+
+.horizon-tabs :is(a, button) {
+  display: grid;
+  place-items: center;
+  width: min(53.333px, 24%);
+}
+
+.horizon-tabs img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.horizon-purchase {
+  --purchase-accent: #2f6bff;
+  --purchase-muted: #667085;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 393px);
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding: 31px 4px 4px;
+  color: white;
+  background: linear-gradient(164deg, #1c4099 6.3%, var(--purchase-accent) 54.7%);
+  font-family: "Manrope", Arial, sans-serif;
+}
+
+.horizon-purchase .horizon-status {
+  top: 14px;
+  color: inherit;
+}
+
+.horizon-purchase-header {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  min-height: 50px;
+  padding-inline: 12px;
+  text-align: center;
+}
+
+.horizon-purchase-header a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+}
+
+.horizon-purchase-header h1 {
+  font: 600 16px "Nata Sans", Arial, sans-serif;
+}
+
+.horizon-purchase-amount {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 275px;
+  padding-inline: 16px;
+}
+
+.horizon-purchase-amount p {
+  width: min(100%, 245px);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: url("/horizon/amount-line.svg") center bottom / 100% auto no-repeat;
+  color: inherit;
+  text-align: center;
+  font: 400 clamp(40px, 14vw, 56px) / 1.2 "Nata Sans", Arial, sans-serif;
+}
+
+.horizon-purchase-amount span {
+  margin-top: 6px;
+  font-size: 18px;
+  color: #c5d6ff;
+}
+
+.horizon-purchase-form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 490px;
+  padding: 20px;
+  border-radius: 30px;
+  background: white;
+  color: #171c24;
+}
+
+.horizon-purchase-fields {
+  display: grid;
+  gap: 11px;
+}
+
+.horizon-purchase-fields > div {
+  display: grid;
+  align-content: center;
+  min-height: 60px;
+  padding: 6px 15px;
+  border: 1px solid #dde4ed;
+  border-radius: 16px;
+}
+
+.horizon-purchase-fields dt,
+.horizon-purchase-sources p {
+  color: var(--purchase-muted);
+  font-size: 10px;
+}
+
+.horizon-purchase-fields dd {
+  min-width: 0;
+  padding: 2px 0;
+  border: 0;
+  font: 600 16px "Nata Sans", Arial, sans-serif;
+}
+
+.horizon-purchase-sources {
+  margin-top: 36px;
+}
+
+.horizon-purchase-sources h2 {
+  font: 500 16px "Nata Sans", Arial, sans-serif;
+}
+
+.horizon-purchase-sources ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.horizon-purchase-sources li {
+  display: block;
+  padding: 9px clamp(12px, 6vw, 24px);
+  border: 1px solid var(--purchase-accent);
+  border-radius: 16px;
+  font-size: 12px;
+}
+
+.horizon-purchase-submit {
+  min-height: 72px;
+  margin-top: auto;
+  border-radius: 16px;
+  background: var(--purchase-accent);
+}
+
+.horizon-purchase-submit:disabled {
+  opacity: 1;
+}
+
+.horizon-purchase {
+  overflow-x: clip;
+}
+
+.horizon-purchase-form,
+.horizon-purchase-fields > div,
+.horizon-purchase-sources {
+  min-inline-size: 0;
+}
+
+.horizon-result-summary {
+  display: grid;
+  place-content: center;
+  min-height: 231px;
+  text-align: center;
+}
+
+.horizon-result-summary strong {
+  font: 500 clamp(44px, 15vw, 60px) / 1 "Nata Sans", Arial, sans-serif;
+}
+
+.horizon-result-summary strong span { color: #ff503d; }
+
+.horizon-result-summary p {
+  margin-top: 4px;
+  color: #c5d6ff;
+  font-size: 18px;
+}
+
+.horizon-result-options {
+  display: grid;
+  flex: 1;
+  grid-auto-rows: minmax(176px, auto);
+  gap: 4px;
+}
+
+.horizon-result-options li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 12px 48px 12px 20px;
+  border-radius: 16px;
+  background: white;
+  color: #171c24;
+}
+
+.horizon-result-options li:first-child { border-radius: 30px 30px 16px 16px; }
+.horizon-result-options li:last-child { border-radius: 16px 16px 30px 30px; }
+
+.horizon-result-options h2 { font: 500 14px "Nata Sans", Arial, sans-serif; }
+
+.horizon-result-recommended {
+  margin-bottom: 4px;
+  color: var(--purchase-accent);
+  font-size: 12px;
+}
+
+.horizon-result-amount {
+  margin-top: 4px;
+  font: 600 24px / 1 "Nata Sans", Arial, sans-serif;
+}
+
+.horizon-result-source,
+.horizon-result-options dt { font-size: 10px; }
+
+.horizon-result-options dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.horizon-result-options dl div {
+  display: flex;
+  flex-direction: column-reverse;
+  padding: 7px 8px;
+  border: 1px solid #dde4ed;
+  border-radius: 12px;
+}
+
+.horizon-result-options dd { font: 500 16px "Nata Sans", Arial, sans-serif; }
+
+.horizon-result-options li > img {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+}

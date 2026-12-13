@@ -14,6 +14,10 @@ test("главная «Горизонта» и серверный маршрут
   await expect(page.locator("input")).toHaveCount(0);
   await page.getByRole("link", { name: "Рассчитать последствия" }).click();
   await expect(page.getByRole("list", { name: "Варианты оплаты" }).getByRole("listitem")).toHaveCount(3);
+  await page.getByRole("link", { name: /Дождаться зарплаты/ }).click();
+  await expect(page.getByRole("heading", { name: "Как рассчитали" })).toBeVisible();
+  await expect(page.locator(".horizon-result-summary")).toContainText(/110\s000/);
+  await page.getByRole("link", { name: "Назад к сравнению" }).click();
   await page.getByRole("link", { name: "Назад к симуляции" }).click();
   await page.getByRole("link", { name: "Назад на главную" }).click();
   await expect(page.getByRole("heading", { name: "Горизонт" })).toBeVisible();

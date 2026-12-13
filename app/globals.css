@@ -242,6 +242,25 @@ label { display:block; }
   background: url("/horizon/timeline.svg") left center / 100% 1px no-repeat, var(--event-line);
 }
 
+.horizon-dashboard {
+  --dashboard-section-size: 16px;
+  --dashboard-label-size: 12px;
+  --dashboard-amount-size: 18px;
+  --dashboard-detail-size: 10px;
+  --dashboard-dock-space: 156px;
+  padding-bottom: calc(var(--dashboard-dock-space) + env(safe-area-inset-bottom, 0px));
+}
+
+.horizon-dashboard-dock {
+  position: fixed;
+  z-index: 10;
+  inset: auto 0 0;
+  width: min(100%, 393px);
+  margin-inline: auto;
+  padding: 8px 13px calc(19px + env(safe-area-inset-bottom, 0px));
+  background: var(--horizon-screen);
+}
+
 .horizon-accounts {
   margin-top: 32px;
   --account-ink: #171f2b;
@@ -256,6 +275,11 @@ label { display:block; }
   padding-inline: 9px;
   margin-bottom: 4px;
   color: var(--account-muted);
+}
+
+.horizon-accounts h2,
+.horizon-saved h2 {
+  font: 400 var(--dashboard-section-size) "Nata Sans", Arial, sans-serif;
 }
 
 .horizon-accounts header span {
@@ -280,7 +304,7 @@ label { display:block; }
 }
 
 .horizon-accounts h3 {
-  font: 400 12px "Nata Sans", Arial, sans-serif;
+  font: 400 var(--dashboard-label-size) "Nata Sans", Arial, sans-serif;
   color: var(--account-muted);
 }
 
@@ -302,7 +326,7 @@ label { display:block; }
 
 .horizon-account-amount {
   margin-top: 16px;
-  font: 18px / 1.15 "Nata Sans", Arial, sans-serif;
+  font: var(--dashboard-amount-size) / 1.15 "Nata Sans", Arial, sans-serif;
 }
 
 .horizon-account-amount small {
@@ -312,7 +336,7 @@ label { display:block; }
 
 .horizon-account-detail {
   margin-top: 4px;
-  font-size: 10px;
+  font-size: var(--dashboard-detail-size);
   color: var(--account-muted);
 }
 
@@ -326,7 +350,7 @@ label { display:block; }
   display: grid;
   grid-template-columns: 168fr 177fr;
   gap: 9px;
-  margin: 36px 6px 0;
+  margin-inline: 6px;
 }
 
 .horizon-actions :is(button, a) {
@@ -598,4 +622,222 @@ label { display:block; }
   right: 20px;
   top: 50%;
   transform: translateY(-50%);
+}
+
+.horizon-admin {
+  padding-inline: 20px;
+}
+
+.horizon-admin > a {
+  text-decoration: underline;
+}
+
+.horizon-admin h1 {
+  margin-block: 16px;
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.horizon-admin form {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 16px;
+  background: white;
+}
+
+.horizon-admin input {
+  margin-top: 4px;
+}
+
+.horizon-admin > p {
+  margin-top: 12px;
+}
+
+.horizon-account-detail {
+  overflow-wrap: anywhere;
+}
+
+.horizon-accounts li:has(.horizon-account-lock) .horizon-account-detail {
+  padding-right: 22px;
+}
+
+.horizon-saved {
+  display: grid;
+  gap: 8px;
+  margin-top: 40px;
+  color: #171f2b;
+}
+
+.horizon-saved h2 {
+  padding-inline: 9px;
+  color: #667085;
+}
+
+.horizon-saved > p,
+.horizon-saved li > p,
+.horizon-scenario-edit label {
+  font-size: var(--dashboard-label-size);
+}
+
+.horizon-saved a {
+  color: #1c4099;
+  text-decoration: underline;
+}
+
+.horizon-saved ul {
+  display: grid;
+  gap: 7px;
+}
+
+.horizon-saved li {
+  display: grid;
+  gap: 4px;
+  padding: 9px 12px 7px;
+  border: 1px solid #d5e0f0;
+  border-radius: 16px;
+  background: white;
+}
+
+.horizon-saved h3 {
+  color: #667085;
+  font: 400 var(--dashboard-label-size) "Nata Sans", Arial, sans-serif;
+}
+
+.horizon-scenario-amount {
+  font: 600 var(--dashboard-amount-size) / 1.15 "Nata Sans", Arial, sans-serif;
+}
+
+.horizon-saved time {
+  color: #667085;
+  font: 400 var(--dashboard-detail-size) "Nata Sans", Arial, sans-serif;
+}
+
+.horizon-saved :is(a, button, input) {
+  scroll-margin-bottom: calc(var(--dashboard-dock-space) + env(safe-area-inset-bottom, 0px));
+}
+
+.horizon-saved [role="status"]:empty {
+  display: none;
+}
+
+.horizon-scenario-edit {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+.horizon-scenario-actions button {
+  font-size: var(--dashboard-label-size);
+}
+
+.horizon-scenario-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.horizon-result-options > li:has(.horizon-option-link) {
+  padding: 0;
+}
+
+.horizon-option-link {
+  position: relative;
+  display: flex;
+  flex: 1;
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 12px 48px 12px 20px;
+  border-radius: inherit;
+}
+
+.horizon-option-link:focus-visible {
+  outline: 2px solid #171c24;
+  outline-offset: -4px;
+}
+
+.horizon-option-link > img {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.horizon-details .horizon-result-summary {
+  min-height: 187px;
+}
+
+.horizon-details .horizon-result-options {
+  flex: none;
+  grid-auto-rows: minmax(164px, auto);
+}
+
+.horizon-details .horizon-result-options li:only-child {
+  border-radius: 30px 30px 16px 16px;
+}
+
+.horizon-details-breakdown {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin-top: 4px;
+  padding: 20px;
+  border-radius: 16px 16px 30px 30px;
+  background: white;
+  color: #171c24;
+}
+
+.horizon-details-breakdown h2 {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.horizon-details-breakdown ul {
+  display: grid;
+  gap: 12px;
+  margin-block: 10px 20px;
+}
+
+.horizon-details-breakdown li {
+  display: grid;
+  grid-template-columns: 8px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.horizon-details-breakdown li::before {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--purchase-accent);
+  content: "";
+}
+
+.horizon-details-breakdown li strong {
+  font-family: "Nata Sans", Arial, sans-serif;
+  white-space: nowrap;
+}
+
+.horizon-details-breakdown [data-tone="positive"] { color: #00875a; }
+.horizon-details-breakdown [data-tone="negative"] { color: #b42318; }
+
+.horizon-details-breakdown > p {
+  margin-top: 4px;
+  color: #667085;
+  font-size: 14px;
+}
+
+.horizon-details-save {
+  display: grid;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.horizon-details-save p a {
+  color: #1c4099;
+  text-decoration: underline;
 }

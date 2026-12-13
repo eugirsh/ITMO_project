@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { SavedScenarios } from "@/components/saved-scenarios";
+import { DepositDetail } from "@/components/deposit-detail";
 import { Button } from "@/components/ui/button";
 
 const accounts = [
@@ -17,7 +19,7 @@ const tabs = [
 
 export default function Home() {
   return (
-    <main className="horizon-home">
+    <main className="horizon-home horizon-dashboard">
       <div className="horizon-status" aria-hidden="true">
         <span>9:41</span><span>••• ◉</span>
       </div>
@@ -55,29 +57,32 @@ export default function Home() {
               <p className="horizon-account-amount">
                 <strong>{account.amount}</strong>{account.limit && <small>{account.limit}</small>}
               </p>
-              <p className="horizon-account-detail">{account.detail}</p>
+              {account.locked ? <DepositDetail fallback={account.detail} /> : <p className="horizon-account-detail">{account.detail}</p>}
               {account.locked && <img className="horizon-account-lock" src="/horizon/lock.svg" width={20} height={20} alt="Средства защищены" />}
             </li>
           ))}
         </ul>
       </section>
-      <div className="horizon-actions">
-        <Button disabled>Учесть расход</Button>
-        <Button asChild><Link href="/purchase">Проверить покупку</Link></Button>
+      <SavedScenarios />
+      <div className="horizon-dashboard-dock">
+        <div className="horizon-actions">
+          <Button disabled>Учесть расход</Button>
+          <Button asChild><Link href="/purchase">Проверить покупку</Link></Button>
+        </div>
+        <nav className="horizon-tabs" aria-label="Основная навигация">
+          {tabs.map(({ icon, label }) =>
+            icon === "home" ? (
+              <a key={icon} href="/" aria-label={label} aria-current="page">
+                <img src={`/horizon/${icon}.svg`} alt="" />
+              </a>
+            ) : (
+              <button key={icon} type="button" disabled aria-label={label}>
+                <img src={`/horizon/${icon}.svg`} alt="" />
+              </button>
+            ),
+          )}
+        </nav>
       </div>
-      <nav className="horizon-tabs" aria-label="Основная навигация">
-        {tabs.map(({ icon, label }) =>
-          icon === "home" ? (
-            <a key={icon} href="/" aria-label={label} aria-current="page">
-              <img src={`/horizon/${icon}.svg`} alt="" />
-            </a>
-          ) : (
-            <button key={icon} type="button" disabled aria-label={label}>
-              <img src={`/horizon/${icon}.svg`} alt="" />
-            </button>
-          ),
-        )}
-      </nav>
     </main>
   );
 }

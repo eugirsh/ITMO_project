@@ -9,7 +9,10 @@ export default async function PurchaseDetailsPage({ searchParams }: {
 }) {
   const { option: id } = await searchParams;
   const option = purchaseOptions.find((item) => item.id === (id ?? "salary"));
-  if (!option) notFound();
+  if (!option) {
+    console.error("[Horizon] Unknown purchase option on /purchase/details");
+    notFound();
+  }
 
   const rows: [string, number][] = [["Свободно сейчас", 280000]];
   if (option.id === "salary") {

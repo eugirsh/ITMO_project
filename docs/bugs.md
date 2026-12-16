@@ -31,4 +31,7 @@ Supabase создаёт сессию раньше, чем приложение �
 
 ### Ветка и pull request
 
-Ветка `fix/retry-profile-after-sign-in`. Pull request ещё не открыт.
+Исправление из ветки `fix/retry-profile-after-sign-in` влито в `main` через [pull request №1](https://github.com/eugirsh/ITMO_project/pull/1).
+
+- [GitHub Actions до исправления](https://github.com/eugirsh/ITMO_project/actions/runs/49638416809) — новый тест завершился ошибкой.
+- [GitHub Actions после исправления](https://github.com/eugirsh/ITMO_project/actions/runs/49638541640) — обе проверки Playwright прошли.

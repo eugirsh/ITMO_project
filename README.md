@@ -19,6 +19,40 @@ node .\node_modules\next\dist\bin\next dev --webpack --hostname 127.0.0.1
 
 Адрес выводится в терминале. Таблица ниже использует стандартный порт 3000.
 
+## Запуск с собственной учебной базой Supabase
+
+1. Создайте отдельный проект в панели Supabase и включите Data API, через который сайт обращается к базе. Найдите **Project ref** — идентификатор этого проекта.
+2. Из папки репозитория войдите в Supabase через терминал и привяжите репозиторий к новому проекту. Замените `PROJECT_REF` на идентификатор своей базы. Команда с `--dry-run` покажет, какие миграции будут применены. В свежей базе ожидаются два файла из [supabase/migrations](supabase/migrations/).
+
+   ```powershell
+   npx supabase@3 login
+   npx supabase@3 link --project-ref PROJECT_REF
+   npx supabase@3 db push --remote --dry-run
+   npx supabase@3 db push --remote
+   ```
+
+3. В панели своего проекта откройте **Authentication → Users → Add user**. Создайте двух учебных пользователей с включённым подтверждением почты (**Auto Confirm User**). Скопируйте идентификаторы обоих пользователей (**User ID**).
+4. Откройте **SQL Editor** этой же базы. Замените `CLIENT_UUID` в двух местах на идентификатор клиента, а `ADMIN_UUID` — на идентификатор администратора. Выполните SQL один раз, чтобы создать профили с разными ролями и один учебный вклад клиента.
+
+   ```sql
+   begin;
+
+   insert into public.profiles (id, display_name, role)
+   values
+     ('CLIENT_UUID', 'Учебный клиент', 'client'),
+     ('ADMIN_UUID', 'Учебный администратор', 'admin');
+
+   insert into public.accounts (owner_id, name, kind, balance, annual_rate, ends_on, note)
+   values ('CLIENT_UUID', 'Вклад', 'deposit', 200000, 14, '2027-05-15', 'Учебный вклад');
+
+   commit;
+   ```
+
+5. Скопируйте `.env.example` в `.env.local`. Из панели своего проекта возьмите адрес Supabase и **Publishable key**, затем заполните две настройки из раздела [«Переменные окружения»](#переменные-окружения). Запустите сайт командой `npm run dev` или перезапустите его, если он уже открыт.
+6. На [странице входа](http://127.0.0.1:3000/access) войдите клиентом, сохраните сценарий ремонта и обновите главную. Запись должна остаться в «Моих сценариях». Затем выйдите и войдите администратором: должна открыться страница настроек вклада. Измените ставку и проверьте её на главной под клиентом.
+
+[Миграции и команды Supabase](https://supabase.com/docs/reference/cli/supabase-db-push) · [Адрес проекта и публичный ключ](https://supabase.com/docs/guides/getting-started/api-keys)
+
 ## Скриншоты первого задания
 
 | Экран | Локальный адрес | Скриншот |

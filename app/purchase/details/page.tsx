@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PurchaseOptionCard } from "@/components/purchase-option-card";
+import { PurchaseExplanation } from "@/components/purchase-explanation";
 import { SavedScenarios } from "@/components/saved-scenarios";
 import { purchaseAmount, purchaseOptions, rubles } from "@/lib/purchase-options";
 
 export default async function PurchaseDetailsPage({ searchParams }: {
-  searchParams: Promise<{ option?: string | string[] }>;
+  searchParams: Promise<{ option?: string | string[]; llm?: string }>;
 }) {
-  const { option: id } = await searchParams;
+  const { option: id, llm } = await searchParams;
   const option = purchaseOptions.find((item) => item.id === (id ?? "salary"));
   if (!option) {
     console.error("[Horizon] Unknown purchase option on /purchase/details");
@@ -54,6 +55,7 @@ export default async function PurchaseDetailsPage({ searchParams }: {
         <p>{option.savings
           ? `Из копилки будет использовано ${rubles(option.savings)}. Подушка и цель сохранятся.`
           : "Копилка, подушка и цель сохранятся."}</p>
+        <PurchaseExplanation option={option.id} demo={llm} />
         <SavedScenarios saveOption={option} />
       </section>
     </main>

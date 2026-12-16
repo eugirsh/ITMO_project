@@ -2,7 +2,20 @@
 
 Этот файл хранит правила для учебного задания КТ-3. Codex находит их через AGENTS.md. Продукт описан в PRODUCT.md.
 Стек: Next.js 16 App Router, React 19, TypeScript 5, Tailwind 4, shadcn/ui-style Button на Radix Slot. Точные версии фиксирует package-lock.json.
-Команды: npm run dev; npm run typecheck; npm test; npm run test:e2e; npm run build.
+
+## Команды проекта
+
+- `npm run dev` — локальный сервер для разработки.
+- `npm run build` — сборка приложения.
+- `npm start` — запуск готовой сборки.
+- `npm run typecheck` — проверка типов TypeScript.
+- `npm test` — запуск тестов Vitest.
+- `npm run test:watch` — повторный запуск тестов Vitest при изменениях.
+- `npm run test:e2e` — стартовые браузерные тесты Playwright.
+- `npm run test:e2e -- --config=playwright.scenarios.config.ts` — браузерные тесты КТ-4.
+
+## Порядок работы
+
 Перед изменением кратко объясни, какие файлы затронешь и как проверишь результат. Спецификацию и план сохранить в docs/specs, решение — в DECISIONS.md в том же коммите, что фича.
 Коммиты делает человек: feat/fix/refactor/docs, в теле «Зачем».
 Без одобрения не устанавливать пакеты, не применять миграции, не удалять данные, не менять политики доступа. Схема меняется только миграцией.

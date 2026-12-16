@@ -44,6 +44,19 @@ node .\node_modules\next\dist\bin\next dev --webpack --hostname 127.0.0.1
 
 Результаты проверки прав и аудита секретов приведены в [docs/security.md](docs/security.md).
 
+## Переменные окружения
+
+Для входа и сохранения сценариев скопируйте `.env.example` в `.env.local` и заполните две настройки учебного проекта Supabase.
+
+| Имя | Для чего нужна |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | Адрес проекта Supabase. |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Публичный ключ для запросов из браузера. |
+
+GitHub Actions автоматически задаёт `CI`. Конфигурация браузерных тестов КТ-4 сама задаёт `PLAYWRIGHT_SCENARIOS` и подставляет учебные значения подключения, поэтому для этих тестов доступ к Supabase не нужен.
+
+В стартовой конфигурации Playwright остались `COURSE_DEMO` и `LLM_MODE`, а в `.env.example` зарезервированы `ANTHROPIC_API_KEY` и `ANTHROPIC_MODEL`. Текущая версия приложения эти настройки не читает.
+
 ## Документы проекта
 
 - [PRODUCT.md](PRODUCT.md) — продукт и основной сценарий.
@@ -62,6 +75,7 @@ npm test
 npm run build
 npx playwright install chromium
 npm run test:e2e
+npm run test:e2e -- --config=playwright.scenarios.config.ts
 ```
 
-GitHub Actions запускает проверки при push и pull request. Браузерный тест использует отдельный сервер на порту 3100.
+GitHub Actions запускает проверки при push и pull request. Стартовые браузерные тесты используют сервер на порту 3100. Тесты КТ-4 используют сервер на порту 3101 и проверяют сохранение сценария после обновления страницы и повторный вход после ошибки загрузки роли.
